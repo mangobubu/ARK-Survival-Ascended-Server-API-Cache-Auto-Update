@@ -1,0 +1,49 @@
+name: asa-cache
+services:
+  updater:
+    build:
+      context: .
+      args:
+        ASA_REGION: "${ASA_REGION:-auto}"
+        ASA_REGISTRY: "${ASA_REGISTRY:-${ASA_DEFAULT_REGISTRY:-docker.io}}"
+    init: true
+    restart: always
+    environment:
+      ASA_SITE_CACHE_DIR: "${ASA_SITE_CACHE_DIR:-published}"
+      SITE_CACHE_DIRECTORY: "${SITE_CACHE_DIRECTORY-/srv/asa-cache-published}"
+      PUBLIC_CATALOG_DIRECTORY: /srv/asa-cache-published
+      UPLOAD_HOOK:
+      ASA_MAX_ZIP_MIB: "${ASA_MAX_ZIP_MIB:-256}"
+      ASA_MAX_EXPANDED_MIB: "${ASA_MAX_EXPANDED_MIB:-1024}"
+      ASA_MIN_FREE_MIB: "${ASA_MIN_FREE_MIB:-256}"
+    volumes:
+      - ./runtime:/var/lib/asa-cache
+      - ./hooks:/hooks:ro
+      - ${ASA_SITE_CACHE_DIR:-published}:/srv/asa-cache-published
+  downloads:
+    image: "${ASA_REGISTRY:-${ASA_DEFAULT_REGISTRY:-docker.io}}/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+    depends_on: [updater]
+    restart: always
+    user: "65534:65534"
+    entrypoint: ["nginx"]
+    command: ["-g", "daemon off;"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    ports:
+      - "${ASA_DOWNLOAD_BIND:-0.0.0.0}:${ASA_DOWNLOAD_PORT:-18780}:8080"
+    networks: [downloads]
+    volumes:
+      - ./nginx-downloads.conf:/etc/nginx/nginx.conf:ro
+      - ./web:/srv/frontend:ro
+      - ${ASA_SITE_CACHE_DIR:-published}:/srv/static/cache:ro
+
+volumes:
+  published:
+    name: asa-cache-published
+
+networks:
+  downloads:
+    name: asa-cache-downloads

@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!asa_cache.py
+!cache_files.py
+!public_catalog.py
+!publish_cache.py
+!docker-entrypoint.sh
+!scripts/
+scripts/*
+!scripts/install-runtime.sh
+!scripts/prepare_published.py
+!scripts/source-region.sh
+!vendor/
+!vendor/DepotDownloader_3.4.0/
+!vendor/DepotDownloader_3.4.0/amd64.zip
+!vendor/DepotDownloader_3.4.0/arm64.zip

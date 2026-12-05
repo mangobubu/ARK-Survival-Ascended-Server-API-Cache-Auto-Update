@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18392f">
+  <title>服务端 API 缓存 · ARK Cache</title>
+  <link rel="stylesheet" href="catalog.css?v=2">
+  <script defer src="catalog.js?v=3"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="ARK Cache 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>ARK<span class="brand-light">Cache</span></span>
+      </a>
+      <span class="connection" id="connection" role="status">正在连接目录</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content">
+        <p class="game">ARK: SURVIVAL ASCENDED</p>
+        <h1 id="title">服务端 API 缓存</h1>
+        <dl class="hero-stats">
+          <div><dt>最新构建</dt><dd id="latest">—</dd></div>
+          <div><dt>已下载版本</dt><dd id="completed">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="files-title">
+      <div class="toolbar">
+        <div class="section-title"><h2 id="files-title">缓存文件</h2><span id="count" hidden></span></div>
+        <label class="search">
+          <span aria-hidden="true" class="search-icon"></span>
+          <span class="sr-only">搜索版本号或哈希值</span>
+          <input id="search" type="search" placeholder="搜索版本号或哈希值" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="file-list">
+        <table aria-labelledby="files-title">
+          <thead><tr>
+            <th scope="col" class="name-col">文件名 <span class="technical">SHA-256</span></th>
+            <th scope="col" class="version-col">版本号</th>
+            <th scope="col" class="size-col">已下载 / 总大小</th>
+            <th scope="col" class="speed-col">下载速度</th>
+            <th scope="col" class="date-col">下载日期</th>
+            <th scope="col" class="status-col">状态与进度</th>
+          </tr></thead>
+          <tbody id="builds"></tbody>
+        </table>
+        <p class="empty" id="empty" role="status">正在读取缓存目录…</p>
+        <noscript><p class="empty">请启用 JavaScript 查看文件和实时下载进度。</p></noscript>
+      </div>
+      <p class="file-note">文件名使用服务端 EXE 的 SHA-256。版本号为 Steam Build ID，下载日期以你的本地时间显示。</p>
+    </section>
+  </main>
+
+  <template id="build-row">
+    <tr>
+      <td class="file-cell"><div class="file"><span class="file-icon" aria-hidden="true">ZIP</span><code class="filename"><span></span><span></span></code></div></td>
+      <td class="version-cell"><span class="mobile-label">版本号</span><span class="build-id"></span></td>
+      <td class="size-cell"><span class="mobile-label">已下载 / 总大小</span><span class="received"></span><small class="secondary">共 <span class="size"></span></small></td>
+      <td class="speed-cell"><span class="mobile-label">下载速度</span><span class="speed"></span><small class="secondary speed-kind" hidden>平均速度</small></td>
+      <td class="date-cell"><span class="mobile-label">下载日期</span><time><span class="day"></span><span class="clock"></span></time></td>
+      <td class="status-cell">
+        <div class="meter">
+          <div class="meter-label"><span class="state"></span><span class="amount"></span></div>
+          <progress max="100" value="0" aria-label="服务器下载进度"></progress>
+          <small class="detail" hidden></small>
+        </div>
+      </td>
+    </tr>
+  </template>
+</body>
+</html>

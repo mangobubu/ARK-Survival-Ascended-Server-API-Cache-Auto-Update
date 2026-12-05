@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+/runtime/
+/.env
+/ARK-Survival-Ascended-Server-API-Cache-Auto-Update.zip

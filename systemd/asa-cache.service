@@ -1,0 +1,17 @@
+[Unit]
+Description=Fetch ARK Survival Ascended server API caches
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=asa-cache
+Group=asa-cache
+StateDirectory=asa-cache
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/asa-cache
+Environment=HOME=/var/lib/asa-cache
+EnvironmentFile=-/etc/default/asa-cache
+ExecStart=/usr/local/bin/asa-cache sync
+UMask=0027
+NoNewPrivileges=yes
